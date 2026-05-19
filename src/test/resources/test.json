@@ -172,6 +172,13 @@
     "day": "20260512",
     "width": 2.03,
     "msg": "",
+    "debug": false
+  },
+  {
+    "did": "EC73BD2503190466",
+    "day": "20260513",
+    "width": 2.6,
+    "msg": "",
     "debug": true
   }
 ]

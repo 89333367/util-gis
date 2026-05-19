@@ -1731,7 +1731,7 @@ public class TestUtilGis {
                 String startTime = day + "000000";
                 String endTime = day + "235959";
                 log.info("{} {} {} {} {}", did, day, width, startTime, endTime);
-                测试拆分数据(did, startTime, endTime, width, new SplitRoadParams());
+                测试拆分数据(did, startTime, endTime, width, new SplitRoadParams().setDbScanEpsilon(20.0).setDbScanMinPoints(4).setAlgorithmIndex(0));
             }
         }
     }
