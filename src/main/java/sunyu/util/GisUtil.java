@@ -13443,13 +13443,6 @@ public class GisUtil implements AutoCloseable {
 
         // 【几何参数1】计算机具半幅宽，用于后续初始缓冲半径计算
         double halfWorkingWidth = workingWidth * 0.5;
-        // 【几何参数2】正缓冲参数（用于几何优化），取作业幅宽但限制在2-8米之间
-        double positiveBuffer = workingWidth;
-        if (positiveBuffer < 2) {
-            positiveBuffer = 2;
-        } else if (positiveBuffer > 8) {
-            positiveBuffer = 8;
-        }
 
         // 【数据清洗】过滤异常点位，提高数据质量
         // 包括：GPS飘点、停车点、速度异常点、无效GPS状态点、非作业状态点等
@@ -13481,8 +13474,8 @@ public class GisUtil implements AutoCloseable {
             Geometry gaussGeometry = lowMemBuffer(line, halfWorkingWidth);
             // 【几何优化】先膨胀再收缩，填补轨迹缝隙，使边界更平滑
             // 步骤：膨胀buffer(+N) → 拓扑修复buffer(0) → 收缩buffer(-N) → 拓扑修复buffer(0)
-            log.info("最终多边形执行先膨胀再收缩 {}米，用来填补缝隙", positiveBuffer);
-            gaussGeometry = gaussGeometry.buffer(positiveBuffer).buffer(0).buffer(-positiveBuffer).buffer(0);
+            log.info("最终多边形执行先膨胀再收缩 {}米，用来填补缝隙", halfWorkingWidth);
+            gaussGeometry = gaussGeometry.buffer(halfWorkingWidth).buffer(0).buffer(-halfWorkingWidth).buffer(0);
             log.debug("几何图形创建完毕 {}亩", gaussGeometry.getArea() * config.SQUARE_TO_MU_METER);
             // 【坐标逆转换】将高斯投影几何转换回WGS84坐标系
             Geometry wgs84PartGeometry = toWgs84Geometry(gaussGeometry);

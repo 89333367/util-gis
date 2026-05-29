@@ -1667,14 +1667,14 @@ public class TestUtilGis {
 
     @Test
     void 测试验证7() {
-        String did = "EC73BD2504110025";
+        String did = "EC73BD2510300098";
         double jobWidth;
-        String yyyyMMdd = "20260417";
+        String yyyyMMdd = "20251227";
         String startTime = yyyyMMdd + "000000";
         String endTime = yyyyMMdd + "235959";
         /*String startTime = yyyyMMdd + "215208";
         String endTime = yyyyMMdd + "225126";*/
-        jobWidth = 3.9;
+        jobWidth = 1.6;
         测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams());
         //测试不拆分数据(did, startTime, endTime, jobWidth);
     }
