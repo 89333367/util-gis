@@ -1709,15 +1709,16 @@ public class TestUtilGis {
 
     @Test
     void 测试时间交叉3() {
-        String did = "EC73BD2503190136";
+        String did = "EC71BT2406060209";
         double jobWidth;
-        String yyyyMMdd = "20260417";
+        String yyyyMMdd = "20260208";
         String startTime = yyyyMMdd + "000000";
         String endTime = yyyyMMdd + "235959";
         /*String startTime = yyyyMMdd + "215208";
         String endTime = yyyyMMdd + "225126";*/
         jobWidth = 2.3;
-        测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams().setNegativeBuffer(6.0).setAlgorithmIndex(1));
+        //测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams().setNegativeBuffer(6.0).setAlgorithmIndex(1));
+        测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams());
         //测试不拆分数据(did, startTime, endTime, jobWidth);
     }
 
