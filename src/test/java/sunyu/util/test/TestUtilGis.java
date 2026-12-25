@@ -22,6 +22,7 @@ import sunyu.util.test.mapper.farm.FarmMapper;
 import sunyu.util.test.mapper.tdengine.TdengineMapper;
 import sunyu.util.test.pojo.TestInfo;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -1723,6 +1724,51 @@ public class TestUtilGis {
     }
 
     @Test
+    void 测试bsr() {
+        String did = "EC71BT2406060209";
+        double jobWidth;
+        String yyyyMMdd = "20260208";
+        String startTime = yyyyMMdd + "000000";
+        String endTime = yyyyMMdd + "235959";
+        /*String startTime = yyyyMMdd + "215208";
+        String endTime = yyyyMMdd + "225126";*/
+        jobWidth = 2.3;
+        //测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams().setNegativeBuffer(6.0).setAlgorithmIndex(1));
+        测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams());
+        //测试不拆分数据(did, startTime, endTime, jobWidth);
+    }
+
+    @Test
+    void 测试hw() {
+        String did = "HWBT142603G00276";
+        double jobWidth;
+        String yyyyMMdd = "20260914";
+        String startTime = yyyyMMdd + "000000";
+        String endTime = yyyyMMdd + "235959";
+        /*String startTime = yyyyMMdd + "215208";
+        String endTime = yyyyMMdd + "225126";*/
+        jobWidth = 3.5;
+        //测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams().setNegativeBuffer(6.0).setAlgorithmIndex(1));
+        测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams());
+        //测试不拆分数据(did, startTime, endTime, jobWidth);
+    }
+
+    @Test
+    void 测试EC71BT2406060220() {
+        String did = "EC71BT2406060220";
+        double jobWidth;
+        String yyyyMMdd = "20251103";
+        String startTime = yyyyMMdd + "000000";
+        String endTime = yyyyMMdd + "235959";
+        /*String startTime = yyyyMMdd + "215208";
+        String endTime = yyyyMMdd + "225126";*/
+        jobWidth = 1.75;
+        //测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams().setNegativeBuffer(6.0).setAlgorithmIndex(1));
+        测试拆分数据(did, startTime, endTime, jobWidth, new SplitRoadParams());
+        //测试不拆分数据(did, startTime, endTime, jobWidth);
+    }
+
+    @Test
     void 批量测试() {
         for (TestInfo testInfo : JSONUtil.parseArray(ResourceUtil.readUtf8Str("test.json")).toList(TestInfo.class)) {
             if (testInfo.getDebug()) {
@@ -1752,4 +1798,25 @@ public class TestUtilGis {
             测试拆分数据(did, startTime, endTime, jobWidth);
         }
     }
+
+
+    @Test
+    void 测试sumMU() {
+        List<FarmPlot> farmPlots = new ArrayList<>();
+
+        FarmPlot farmPlot1 = new FarmPlot();
+        farmPlot1.setMu(0.003);
+        farmPlots.add(farmPlot1);
+
+        FarmPlot farmPlot2 = new FarmPlot();
+        farmPlot2.setMu(0.003);
+        farmPlots.add(farmPlot2);
+
+        BigDecimal sumMu = farmPlots.stream()
+                .map(farmPlot -> BigDecimal.valueOf(farmPlot.getMu()))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        System.out.println(sumMu.doubleValue());
+    }
+
+
 }

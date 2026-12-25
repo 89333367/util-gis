@@ -71,7 +71,8 @@ public class MyBatis {
         Configuration configuration = new Configuration(environment);
         configuration.setMapUnderscoreToCamelCase(true);
         configuration.setDefaultExecutorType(ExecutorType.REUSE);
-        configuration.setLogImpl(org.apache.ibatis.logging.slf4j.Slf4jImpl.class);
+        // 测试环境直接输出 SQL 到控制台（原 Slf4jImpl 因缺少 slf4j 实现类，日志会被丢弃）
+        configuration.setLogImpl(org.apache.ibatis.logging.stdout.StdOutImpl.class);
 
         // 加载 XML Mapper
         String xmlLocation = props.getStr(prefix + "mapperLocation");
